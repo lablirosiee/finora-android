@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:color="@color/finora_blue_600" android:state_focused="true" />
+    <item android:color="@color/error_red" android:state_enabled="true" app:state_error="true" />
+    <item android:alpha="0.38" android:color="@color/text_hint_light" android:state_enabled="false" />
+    <item android:color="@color/finora_blue_300" />
+</selector>

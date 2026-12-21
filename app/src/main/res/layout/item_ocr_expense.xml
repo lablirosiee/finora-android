@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Finora.CardView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- EXPENSE NAME -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Finora.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/product_name"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etOcrItemName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                tools:text="Chickenjoy" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- AMOUNT -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Finora.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Amount"
+            app:prefixText="₱"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etOcrItemAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                tools:text="95.00" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- CATEGORY -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Finora.TextInputLayout.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Category">
+
+            <AutoCompleteTextView
+                android:id="@+id/actvOcrItemCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                tools:ignore="TouchTargetSizeCheck"
+                tools:text="Essential" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- SUBCATEGORY -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Finora.TextInputLayout.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Subcategory">
+
+            <AutoCompleteTextView
+                android:id="@+id/actvOcrItemSubcategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                tools:ignore="TouchTargetSizeCheck"
+                tools:text="Food" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- REMOVE -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRemoveOcrItem"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="4dp"
+            android:text="Remove"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorError" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

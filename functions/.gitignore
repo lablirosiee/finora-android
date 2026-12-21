@@ -1,0 +1,48 @@
+
+# Android Studio and Gradle
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.iml
+
+# Generated Android files
+**/build/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Firebase Functions dependencies
+**/node_modules/
+
+# Generated application packages
+*.apk
+*.aab
+
+# Android signing credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+key.properties
+
+# Environment variables and private configuration
+.env
+.env.*
+!.env.example
+secrets.properties
+*.properties.local
+
+# Firebase service account credentials
+service-account*.json
+*firebase-adminsdk*.json
+
+# Firebase Android configuration
+google-services.json
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

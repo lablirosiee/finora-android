@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:background="?attr/colorSurface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="20dp">
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_finora_logo" />
+
+        <TextView
+            android:id="@+id/tvDialogTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Set Your Allowance"
+            android:textAppearance="@style/TextAppearance.Finora.Title"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDialogSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:text="Set your allowance and divide it between Essential and Non-Essential expenses."
+            android:textAppearance="@style/TextAppearance.Finora.BodySecondary"
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.72" />
+
+        <!-- ===================================================== -->
+        <!-- EDIT NOTICE -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardEditNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/finora_blue_600"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Editing current allowance"
+                    android:textAppearance="@style/TextAppearance.Finora.Label"
+                    android:textColor="@color/finora_blue_600"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvEditNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Existing expenses will be kept."
+                    android:textAppearance="@style/TextAppearance.Finora.BodySecondary"
+                    android:textColor="?attr/colorOnSurface" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===================================================== -->
+        <!-- TOTAL ALLOWANCE -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilAmount"
+            style="@style/Widget.Finora.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:hint="Total Allowance"
+            app:boxStrokeColor="@color/finora_blue_600"
+            app:hintTextColor="?attr/colorOnSurface"
+            app:prefixText="₱"
+            app:prefixTextColor="?attr/colorOnSurface">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="numberDecimal"
+                android:maxLines="1"
+                android:padding="14dp"
+                android:textColor="?attr/colorOnSurface" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===================================================== -->
+        <!-- ALLOWANCE CYCLE -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCycle"
+            style="@style/Widget.Finora.TextInputLayout.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Allowance Cycle"
+            app:boxStrokeColor="@color/finora_blue_600"
+            app:hintTextColor="?attr/colorOnSurface">
+
+            <AutoCompleteTextView
+                android:id="@+id/actvCycle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="yes"
+                android:inputType="none"
+                android:maxLines="1"
+                android:padding="14dp"
+                android:textColor="?attr/colorOnSurface"
+                tools:ignore="SpeakableTextPresentCheck" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===================================================== -->
+        <!-- CATEGORY BUDGET -->
+        <!-- ===================================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Category Budget Allocation"
+            android:textAppearance="@style/TextAppearance.Finora.Title"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Choose how you want to divide the amount."
+            android:textAppearance="@style/TextAppearance.Finora.Label"
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.68" />
+
+        <!-- ===================================================== -->
+        <!-- ALLOCATION METHOD -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleAllocationMethod"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:checkedButton="@id/btnAllocationAmount"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAllocationAmount"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Amount"
+                android:textAllCaps="false"
+                android:textColor="@color/finora_blue_600"
+                app:backgroundTint="?attr/colorSurface"
+                app:strokeColor="@color/finora_blue_600"
+                tools:ignore="TouchTargetSizeCheck" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAllocationPercentage"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Percentage"
+                android:textAllCaps="false"
+                android:textColor="@color/finora_blue_600"
+                app:backgroundTint="?attr/colorSurface"
+                app:strokeColor="@color/finora_blue_600"
+                tools:ignore="TouchTargetSizeCheck" />
+
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- ===================================================== -->
+        <!-- ESSENTIAL -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEssentialBudget"
+            style="@style/Widget.Finora.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:hint="Essential Budget"
+            app:boxStrokeColor="@color/finora_blue_600"
+            app:hintTextColor="?attr/colorOnSurface"
+            app:prefixText="₱"
+            app:prefixTextColor="?attr/colorOnSurface">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEssentialBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="numberDecimal"
+                android:maxLines="1"
+                android:padding="14dp"
+                android:textColor="?attr/colorOnSurface" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===================================================== -->
+        <!-- NON-ESSENTIAL -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNonEssentialBudget"
+            style="@style/Widget.Finora.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="Non-Essential Budget"
+            app:boxStrokeColor="@color/finora_blue_600"
+            app:hintTextColor="?attr/colorOnSurface"
+            app:prefixText="₱"
+            app:prefixTextColor="?attr/colorOnSurface">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNonEssentialBudget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="numberDecimal"
+                android:maxLines="1"
+                android:padding="14dp"
+                android:textColor="?attr/colorOnSurface" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===================================================== -->
+        <!-- ALLOCATION SUMMARY -->
+        <!-- ===================================================== -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/finora_blue_600"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvAllocationSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Allocated: ₱0.00 of ₱0.00"
+                    android:textAppearance="@style/TextAppearance.Finora.BodySecondary"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/tvAllocationRemaining"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Remaining to allocate: ₱0.00"
+                    android:textAppearance="@style/TextAppearance.Finora.Label"
+                    android:textColor="@color/finora_blue_600"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvAllocationInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="2dp"
+            android:text="Essential and Non-Essential allocations must equal your total allowance."
+            android:textAppearance="@style/TextAppearance.Finora.Label"
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.68" />
+
+        <TextView
+            android:id="@+id/tvCycleInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:lineSpacingExtra="2dp"
+            android:text="The cycle end date is calculated automatically based on your selected allowance cycle."
+            android:textAppearance="@style/TextAppearance.Finora.Label"
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.60" />
+
+        <!-- ===================================================== -->
+        <!-- ACTIONS -->
+        <!-- ===================================================== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minWidth="72dp"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="?attr/colorOnSurface" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                style="@style/Widget.Finora.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:minWidth="126dp"
+                android:text="Set Allowance"
+                android:textAllCaps="false" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

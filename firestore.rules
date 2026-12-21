@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isOwner(userId);
+    }
+
+    match /expenses/{expenseId} {
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read, update, delete: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /allowances/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /forecasts/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /link_requests/{requestId} {
+      allow create: if isSignedIn()
+        && request.auth.uid == request.resource.data.providerId;
+
+      allow read, update, delete: if isSignedIn()
+        && (
+          resource.data.studentId == request.auth.uid ||
+          resource.data.providerId == request.auth.uid
+        );
+    }
+
+    match /linked_accounts/{linkId} {
+      allow create: if isSignedIn();
+
+      allow read, update, delete: if isSignedIn()
+        && (
+          resource.data.studentId == request.auth.uid ||
+          resource.data.providerId == request.auth.uid
+        );
+    }
+
+    match /notifications/{notificationId} {
+      allow create: if isSignedIn();
+
+      allow read, update, delete: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /monitoring_summaries/{studentId} {
+      allow read: if isOwner(studentId) || (isSignedIn() && exists(/databases/$(database)/documents/linked_accounts/$(request.auth.uid + "_" + studentId)));
+      allow write: if isOwner(studentId);
+    }
+  }
+}

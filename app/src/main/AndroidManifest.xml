@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- NETWORK -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- NOTIFICATIONS -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- WORKMANAGER / BOOT -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- RECEIPT CAMERA -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Camera is optional because Gallery upload is still available. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:name=".FinoraApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcherv"
+        android:label="@string/app_name"
+        android:usesCleartextTraffic="true"
+        android:roundIcon="@mipmap/ic_launcherv_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Finora">
+
+        <activity
+            android:name=".ui.auth.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Finora">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.auth.SignUpActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.auth.EmailVerificationActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.auth.ForgotPasswordActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.auth.ResetPasswordActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.expense.ExpenseActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.home.StudentHomeActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.home.ProviderHomeActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.analytics.AnalyticsActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.monitoring.ProviderMonitoringActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.monitoring.ProviderMonitoringSummaryActivity"
+            android:screenOrientation="portrait" />
+
+        <!-- Provider-only linked Student allowance history -->
+        <activity
+            android:name=".ui.monitoring.ProviderStudentAllowanceHistoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.monitoring.MyProvidersActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.legal.TermsAndConditionsActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.simulation.SimulationActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.notification.NotificationsActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.PersonalInformationActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.AllowanceCycleHistoryActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.AllowanceCycleDetailActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.NotificationSettingsActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.PrivacyActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.AboutFinoraActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.settings.HelpSupportActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.legal.PrivacyPolicyActivity"
+            android:screenOrientation="portrait" />
+
+        <service
+            android:name=".service.FinoraFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!--
+            Secure content URI provider used by ActivityResultContracts.TakePicture().
+            It points to res/xml/file_paths.xml.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+
+        </provider>
+
+        <receiver
+            android:name=".service.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+
+        </receiver>
+
+    </application>
+
+</manifest>

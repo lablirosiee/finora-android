@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ========================================================= -->
+    <!-- BASIC COLORS -->
+    <!-- ========================================================= -->
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+
+    <!-- ========================================================= -->
+    <!-- FINORA BRAND -->
+    <!-- ========================================================= -->
+
+    <!-- Main Brand Blue -->
+    <color name="finora_blue_700">#1746B3</color>
+    <color name="finora_blue_600">#2563EB</color>
+    <color name="finora_blue_500">#3B82F6</color>
+
+    <!-- Supporting Blue -->
+    <color name="finora_blue_400">#60A5FA</color>
+    <color name="finora_blue_300">#93C5FD</color>
+    <color name="finora_blue_200">#BFDBFE</color>
+    <color name="finora_blue_100">#DBEAFE</color>
+    <color name="finora_blue_50">#EFF6FF</color>
+
+    <!-- Finora Growth Green -->
+    <color name="finora_green_600">#16A34A</color>
+    <color name="finora_green_500">#22C55E</color>
+    <color name="finora_green_100">#DCFCE7</color>
+    <color name="finora_green_50">#F0FDF4</color>
+
+
+    <!-- ========================================================= -->
+    <!-- EXPENSE TYPE TOGGLE -->
+    <!-- ========================================================= -->
+
+    <!--
+        Used by Essential / Non-Essential toggle buttons.
+        Keeps the control consistent with Finora branding
+        instead of Material's default violet.
+    -->
+
+    <!-- Selected button -->
+    <color name="expense_type_selected">#2563EB</color>
+
+    <!-- Unselected button -->
+    <color name="expense_type_unselected">#FFFFFF</color>
+
+    <!-- Selected text -->
+    <color name="expense_type_text_selected">#FFFFFF</color>
+
+    <!-- Unselected text -->
+    <color name="expense_type_text_unselected">#2563EB</color>
+
+    <!-- Button outline -->
+    <color name="expense_type_stroke">#2563EB</color>
+
+
+    <!-- ========================================================= -->
+    <!-- LIGHT THEME BACKGROUND / SURFACES -->
+    <!-- ========================================================= -->
+
+    <!-- Slight blue-gray tint instead of plain white -->
+    <color name="background_light">#F5F8FC</color>
+
+    <!-- Main elevated surfaces -->
+    <color name="surface_light">#FFFFFF</color>
+    <color name="card_bg_light">#FFFFFF</color>
+
+    <!-- Secondary surfaces -->
+    <color name="surface_variant_light">#F1F5F9</color>
+    <color name="surface_blue_light">#F0F6FF</color>
+
+    <!-- Borders -->
+    <color name="stroke_light">#E3EAF3</color>
+    <color name="divider_light">#E8EEF5</color>
+
+
+    <!-- ========================================================= -->
+    <!-- LIGHT THEME TEXT -->
+    <!-- ========================================================= -->
+
+    <color name="text_primary_light">#172033</color>
+    <color name="text_secondary_light">#667085</color>
+    <color name="text_hint_light">#98A2B3</color>
+    <color name="text_disabled_light">#B8C0CC</color>
+
+
+    <!-- ========================================================= -->
+    <!-- DARK THEME BASE COLORS -->
+    <!-- ========================================================= -->
+
+    <color name="background_dark">#0D1424</color>
+    <color name="surface_dark">#172033</color>
+    <color name="card_bg_dark">#1B2638</color>
+    <color name="surface_variant_dark">#263449</color>
+    <color name="stroke_dark">#33445D</color>
+
+    <color name="text_primary_dark">#F8FAFC</color>
+    <color name="text_secondary_dark">#CBD5E1</color>
+    <color name="text_hint_dark">#94A3B8</color>
+
+
+    <!-- ========================================================= -->
+    <!-- STATUS COLORS -->
+    <!-- ========================================================= -->
+
+    <color name="error_red">#DC2626</color>
+    <color name="success_green">#16A34A</color>
+    <color name="warning_orange">#F59E0B</color>
+    <color name="info_blue">#2563EB</color>
+
+    <!-- Soft Status Backgrounds -->
+    <color name="error_bg">#FEF2F2</color>
+    <color name="success_bg">#F0FDF4</color>
+    <color name="warning_bg">#FFFBEB</color>
+    <color name="info_bg">#EFF6FF</color>
+
+
+    <!-- ========================================================= -->
+    <!-- NOTIFICATIONS -->
+    <!-- ========================================================= -->
+
+    <color name="notificationUnread">#EEF6FF</color>
+
+
+    <!-- ========================================================= -->
+    <!-- TRANSLUCENT / DECORATIVE -->
+    <!-- ========================================================= -->
+
+    <color name="circle_blue_bg_color">#142563EB</color>
+    <color name="tip_bg_light">#142563EB</color>
+
+
+    <!-- ========================================================= -->
+    <!-- LEGACY MAPPINGS -->
+    <!-- Keep these so existing screens do not break -->
+    <!-- ========================================================= -->
+
+    <color name="finora_blue_primary">@color/finora_blue_600</color>
+    <color name="finora_blue_dark">@color/finora_blue_700</color>
+    <color name="finora_blue_light">@color/finora_blue_400</color>
+    <color name="finora_blue_accent">@color/finora_blue_500</color>
+    <color name="finora_primary">@color/finora_blue_600</color>
+
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/nav_expenses"
+        android:icon="@drawable/ic_plus_circle"
+        android:title="Expenses" />
+
+    <item
+        android:id="@+id/nav_analytics"
+        android:icon="@drawable/ic_chart"
+        android:title="Analytics" />
+
+    <item
+        android:id="@+id/nav_simulation"
+        android:icon="@drawable/ic_sparkle_ai"
+        android:title="Simulation" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_person"
+        android:title="Settings" />
+
+</menu>

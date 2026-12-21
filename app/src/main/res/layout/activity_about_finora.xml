@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/windowBackground">
+
+    <!-- ========================================================= -->
+    <!-- TOOLBAR                                                   -->
+    <!-- ========================================================= -->
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Finora.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="About Finora"
+        app:titleCentered="true"
+        app:navigationIcon="@drawable/ic_arrow_back" />
+
+
+    <!-- ========================================================= -->
+    <!-- CONTENT                                                   -->
+    <!-- ========================================================= -->
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+
+            <!-- ================================================= -->
+            <!-- HEADER                                            -->
+            <!-- ================================================= -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="16dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="?attr/colorControlNormal"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_finora_logo"
+                        android:contentDescription="Finora Logo" />
+
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Finora"
+                    android:textAppearance="@style/TextAppearance.Finora.Headline"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorPrimary" />
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="A Smart Mobile-Based Allowance and Expense Management System"
+                    android:textAppearance="@style/TextAppearance.Finora.Body"
+                    android:textColor="?attr/colorOnSurface"
+                    android:alpha="0.7" />
+
+
+                <TextView
+                    android:id="@+id/tvVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/version_text"
+                    android:textAppearance="@style/TextAppearance.Finora.Label"
+                    android:alpha="0.7" />
+
+            </LinearLayout>
+
+
+            <!-- ================================================= -->
+            <!-- ABOUT FINORA                                      -->
+            <!-- ================================================= -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Finora.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="About Finora"
+                        android:textAppearance="@style/TextAppearance.Finora.Title"
+                        android:textColor="?attr/colorPrimary" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:justificationMode="inter_word"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Finora is a mobile-based allowance and expense management system designed to help users record, monitor, analyze, and manage their personal spending. It integrates expense classification, receipt text recognition, budget utilization monitoring, spending analytics, and GRU-based allowance depletion forecasting to support more informed financial decisions."
+                        android:textAppearance="@style/TextAppearance.Finora.Body"
+                        android:textColor="?attr/colorOnSurface" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!-- ================================================= -->
+            <!-- PROJECT INFORMATION                               -->
+            <!-- ================================================= -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Finora.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Project Information"
+                        android:textAppearance="@style/TextAppearance.Finora.Title"
+                        android:textColor="?attr/colorPrimary" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TITLE"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Finora: A Smart Mobile-Based Allowance and Expense Management System"
+                        android:textAppearance="@style/TextAppearance.Finora.Body"
+                        android:textStyle="bold" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DEVELOPER"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Lovely Rose G. Ape"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PROGRAM"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Bachelor of Science in Information Technology"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="INSTITUTION"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Don Jose Ecleo Memorial College"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PROJECT ADVISER"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Judyvie E. Novo"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!-- ================================================= -->
+            <!-- CORE FEATURES                                     -->
+            <!-- ================================================= -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Finora.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Core Features"
+                        android:textAppearance="@style/TextAppearance.Finora.Title"
+                        android:textColor="?attr/colorPrimary" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Allowance and Expense Tracking"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Receipt OCR Scanning"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Automated Expense Classification"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Spending Analytics and Budget Utilization"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• GRU-Based Allowance Depletion Forecasting"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Financial Alerts and Notifications"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="• Provider Read-Only Monitoring"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!-- ================================================= -->
+            <!-- TECHNOLOGIES USED                                 -->
+            <!-- ================================================= -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Finora.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Technologies Used"
+                        android:textAppearance="@style/TextAppearance.Finora.Title"
+                        android:textColor="?attr/colorPrimary" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Kotlin and Android Studio"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Firebase Authentication and Cloud Firestore"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Firebase Cloud Messaging (FCM)"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Room Database"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Google ML Kit Text Recognition"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• FastAPI and Python"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:text="• Cloudinary"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="• GRU Neural Network"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!-- ================================================= -->
+            <!-- DEVELOPER INFORMATION                             -->
+            <!-- ================================================= -->
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Finora.CardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Developer Information"
+                        android:textAppearance="@style/TextAppearance.Finora.Title"
+                        android:textColor="?attr/colorPrimary" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12dp" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DEVELOPER"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Lovely Rose G. Ape"
+                        android:textAppearance="@style/TextAppearance.Finora.Body" />
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="EMAIL"
+                        android:textAppearance="@style/TextAppearance.Finora.Label"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textAllCaps="true"
+                        android:alpha="0.6" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/developer_email"
+                        android:textAppearance="@style/TextAppearance.Finora.Body"
+                        android:textColor="?attr/colorPrimary" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!-- ================================================= -->
+            <!-- COPYRIGHT                                         -->
+            <!-- ================================================= -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="© 2026 Finora"
+                android:textAppearance="@style/TextAppearance.Finora.Label"
+                android:textStyle="bold"
+                android:alpha="0.7" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="32dp"
+                android:gravity="center"
+                android:text="All Rights Reserved"
+                android:textAppearance="@style/TextAppearance.Finora.Label"
+                android:alpha="0.5" />
+
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
